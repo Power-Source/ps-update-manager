@@ -455,6 +455,276 @@
 	border-top: 1px solid #dbe3ea;
 }
 
+/* Web-Push */
+.ps-push-tool,
+.ps-tool-overview {
+	max-width: 1200px;
+	margin-top: 20px;
+}
+
+.ps-push-hero,
+.ps-tool-hero {
+	display: flex;
+	align-items: flex-start;
+	gap: 18px;
+	padding: 24px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #5d4e7a 0%, #3d3d5c 100%);
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.ps-push-hero-icon,
+.ps-tool-hero-icon {
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.16);
+	font-size: 24px;
+}
+
+.ps-push-hero h2,
+.ps-tool-hero h2 {
+	margin: 0 0 8px;
+	color: #fff;
+	font-size: 20px;
+}
+
+.ps-push-hero p,
+.ps-tool-hero p {
+	max-width: 740px;
+	margin: 0;
+	color: #fff;
+	line-height: 1.6;
+}
+
+.ps-push-layout,
+.ps-tool-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+	align-items: start;
+	gap: 20px;
+	margin-top: 20px;
+}
+
+.ps-push-sidebar,
+.ps-tool-sidebar {
+	display: grid;
+	gap: 20px;
+}
+
+.ps-push-card,
+.ps-tool-card {
+	min-width: 0;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ps-push-card h2,
+.ps-tool-card h2 {
+	margin: 0 0 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #ddd;
+	font-size: 18px;
+}
+
+.ps-push-card p,
+.ps-tool-card p {
+	line-height: 1.6;
+}
+
+.ps-push-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 16px 0;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.ps-push-choice input[type="checkbox"] {
+	flex: 0 0 auto;
+	margin: 2px 0 0;
+}
+
+.ps-push-hint {
+	margin: -6px 0 18px 26px;
+}
+
+.ps-push-field {
+	margin: 22px 0;
+}
+
+.ps-push-field label,
+.ps-push-field select {
+	display: block;
+}
+
+.ps-push-field select {
+	width: 100%;
+	max-width: 360px;
+	margin-top: 8px;
+}
+
+.ps-push-field .description {
+	margin: 8px 0 0;
+}
+
+.ps-push-notice,
+.ps-push-warning {
+	padding: 14px 16px;
+	border-radius: 4px;
+}
+
+.ps-push-notice {
+	background: #eef6fb;
+	border-left: 4px solid #2271b1;
+}
+
+.ps-push-warning {
+	margin-top: 24px;
+	background: #fff8e5;
+	border: 1px solid #ead8a8;
+}
+
+.ps-push-notice p,
+.ps-push-warning p {
+	margin: 0;
+}
+
+.ps-push-warning h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+}
+
+.ps-push-warning .ps-push-choice {
+	margin: 0;
+}
+
+.ps-push-status,
+.ps-tool-status {
+	margin: 16px 0 0;
+}
+
+.ps-push-status li,
+.ps-tool-status li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	margin: 0;
+	padding: 11px 0;
+	border-bottom: 1px solid #eee;
+}
+
+.ps-push-status li:last-child,
+.ps-tool-status li:last-child {
+	border-bottom: 0;
+}
+
+.ps-push-status span,
+.ps-tool-status span {
+	text-align: right;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ps-push-status .is-available {
+	color: #146c2e;
+}
+
+.ps-push-status .is-warning {
+	color: #805500;
+}
+
+.ps-push-shortcode {
+	display: block;
+	overflow-wrap: anywhere;
+	padding: 12px;
+	border: 1px solid #dfe5eb;
+	border-radius: 4px;
+	background: #f6f9fb;
+	color: #17324d;
+}
+
+@media (max-width: 900px) {
+	.ps-push-layout,
+	.ps-tool-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 480px) {
+	.ps-push-hero,
+	.ps-push-card,
+	.ps-tool-hero,
+	.ps-tool-card {
+		padding: 18px;
+	}
+
+	.ps-push-hero-icon,
+	.ps-tool-hero-icon {
+		display: none;
+	}
+}
+
+.ps-tool-card .form-table tr,
+.ps-tool-card .form-table th,
+.ps-tool-card .form-table td,
+.ps-tool-overview .ps-theme-selection-section .form-table tr,
+.ps-tool-overview .ps-theme-selection-section .form-table th,
+.ps-tool-overview .ps-theme-selection-section .form-table td {
+	display: block;
+	width: auto;
+}
+
+.ps-tool-layout > * {
+	min-width: 0;
+}
+
+.ps-tool-overview .ps-recommended-themes-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.ps-tool-overview .ps-theme-card h4 {
+	flex-wrap: wrap;
+}
+
+.ps-tool-overview .ps-theme-description::before {
+	content: none;
+}
+
+.ps-tool-card .form-table td,
+.ps-tool-card .form-table th,
+.ps-tool-overview .ps-theme-selection-section .form-table td,
+.ps-tool-overview .ps-theme-selection-section .form-table th {
+	padding: 8px 0;
+}
+
+.ps-tool-card .form-table tr {
+	margin-bottom: 16px;
+}
+
+.ps-tool-card .wp-editor-wrap,
+.ps-tool-card select {
+	max-width: 100%;
+}
+
+.ps-tool-overview .ps-privacy-maintenance {
+	margin-top: 20px;
+	padding: 20px;
+	background: #fff8e5;
+	border: 1px solid #ead8a8;
+	border-radius: 8px;
+}
+
 /**
  * Default Theme Tool - Empfohlene Themes
  */

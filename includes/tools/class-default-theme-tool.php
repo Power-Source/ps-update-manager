@@ -42,11 +42,14 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 		wp_enqueue_script( 'ps-default-theme-tool', PS_UPDATE_MANAGER_URL . 'includes/tools/assets/js/default-theme-tool.js', array( 'jquery' ), PS_UPDATE_MANAGER_VERSION, true );
 		
 		$default_theme = get_site_option( 'ps_manager_default_theme' );
+		$saved_theme = $default_theme;
 		
-		// Set ps-padma-child as default if it's installed and no default is set
+		// Suggest Upfront when no default has been saved.
 		if ( empty( $default_theme ) ) {
-			$padma_child = wp_get_theme( 'ps-padma-child' );
-			if ( $padma_child->exists() ) {
+			$upfront = wp_get_theme( 'upfront' );
+			if ( $upfront->exists() ) {
+				$default_theme = 'upfront';
+			} elseif ( wp_get_theme( 'ps-padma-child' )->exists() ) {
 				$default_theme = 'ps-padma-child';
 			} else {
 				// Fallback to first available theme
@@ -61,14 +64,21 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 		$themes = wp_get_themes();
 		
 		// Check if recommended themes are installed
+		$upfront_installed = wp_get_theme( 'upfront' )->exists();
 		$padma_installed = wp_get_theme( 'ps-padma' )->exists();
 		$padma_child_installed = wp_get_theme( 'ps-padma-child' )->exists();
 		
 		?>
-		<div class="ps-manager-tool-settings">
-			<p class="description">
-				<?php esc_html_e( 'Wähle ein Theme aus, das automatisch bei neuen Blog-Registrierungen aktiviert wird.', 'ps-update-manager' ); ?>
-			</p>
+		<div class="ps-manager-tool-settings ps-tool-overview">
+			<div class="ps-tool-hero">
+				<span class="dashicons dashicons-admin-appearance ps-tool-hero-icon" aria-hidden="true"></span>
+				<div>
+					<h2><?php esc_html_e( 'Standard-Theme', 'ps-update-manager' ); ?></h2>
+					<p><?php esc_html_e( 'Wähle ein Theme aus, das automatisch bei neuen Blog-Registrierungen aktiviert wird.', 'ps-update-manager' ); ?></p>
+				</div>
+			</div>
+			<div class="ps-tool-layout">
+			<div>
 
 			<!-- Empfohlene Themes Section -->
 			<div class="ps-recommended-themes-section">
@@ -81,19 +91,19 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 			</p>
 
 			<div class="ps-recommended-themes-grid">
-				<div class="ps-theme-card <?php echo $padma_installed ? 'installed' : ''; ?>">
+				<div class="ps-theme-card <?php echo $upfront_installed ? 'installed' : ''; ?>">
 					<h4>
-						<span class="icon">📐</span>
-						PS Padma
-						<?php if ( $padma_installed ) : ?>
-							<span class="ps-status-badge">✓ Installiert</span>
+						<span class="icon">🎨</span>
+						<?php esc_html_e( 'Upfront – erste Empfehlung', 'ps-update-manager' ); ?>
+						<?php if ( $upfront_installed ) : ?>
+							<span class="ps-status-badge">✓ <?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?></span>
 						<?php endif; ?>
 					</h4>
 					<p class="ps-theme-description">
-						<?php esc_html_e( 'Leistungsstarker Drag & Drop Pagebuilder für ClassicPress. Erstelle professionelle Websites mit visuellem Editor.', 'ps-update-manager' ); ?>
+						<?php esc_html_e( 'Das empfohlene Theme für neue PSOURCE-Websites.', 'ps-update-manager' ); ?>
 					</p>
-					<?php if ( ! $padma_installed ) : ?>
-						<button type="button" class="ps-install-btn" data-slug="ps-padma" data-repo="Power-Source/ps-padma">
+					<?php if ( ! $upfront_installed ) : ?>
+						<button type="button" class="ps-install-btn" data-slug="upfront" data-repo="Power-Source/upfront">
 							<span class="icon">⬇</span>
 							<?php esc_html_e( 'Jetzt installieren', 'ps-update-manager' ); ?>
 						</button>
@@ -105,28 +115,33 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 					<?php endif; ?>
 				</div>
 
-				<!-- PS Padma Child Card -->
-				<div class="ps-theme-card <?php echo $padma_child_installed ? 'installed' : ''; ?>">
+				<div class="ps-theme-card <?php echo $padma_installed ? 'installed' : ''; ?>">
 					<h4>
-						<span class="icon">🎨</span>
-						PS Padma Child
-						<?php if ( $padma_child_installed ) : ?>
-							<span class="ps-status-badge">✓ Installiert</span>
+						<span class="icon">📐</span>
+						<?php esc_html_e( 'PS Padma – zweite Empfehlung', 'ps-update-manager' ); ?>
+						<?php if ( $padma_installed ) : ?>
+							<span class="ps-status-badge">✓ <?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?></span>
 						<?php endif; ?>
 					</h4>
-					<p class="ps-theme-description">
-						<?php esc_html_e( 'Sicheres Child-Theme für PS Padma. Perfekt für eigene Anpassungen und Custom Code, ohne Updates des Parent-Themes zu verlieren.', 'ps-update-manager' ); ?>
-					</p>
-					<?php if ( ! $padma_child_installed ) : ?>
-						<button type="button" class="ps-install-btn" data-slug="ps-padma-child" data-repo="Power-Source/ps-padma-child">
-							<span class="icon">⬇</span>
-							<?php esc_html_e( 'Jetzt installieren', 'ps-update-manager' ); ?>
-						</button>
+					<p class="ps-theme-description"><?php esc_html_e( 'Leistungsstarker Drag & Drop Pagebuilder für ClassicPress. Erstelle professionelle Websites mit visuellem Editor.', 'ps-update-manager' ); ?></p>
+					<?php if ( ! $padma_installed ) : ?>
+						<button type="button" class="ps-install-btn" data-slug="ps-padma" data-repo="Power-Source/ps-padma"><span class="icon">⬇</span> <?php esc_html_e( 'Jetzt installieren', 'ps-update-manager' ); ?></button>
 					<?php else : ?>
-						<button type="button" class="ps-install-btn" disabled>
-							<span class="icon">✓</span>
-							<?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?>
-						</button>
+						<button type="button" class="ps-install-btn" disabled><span class="icon">✓</span> <?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?></button>
+					<?php endif; ?>
+				</div>
+				<div class="ps-theme-card <?php echo $padma_child_installed ? 'installed' : ''; ?>">
+					<h4>
+						<span class="icon">🎨</span> PS Padma Child
+						<?php if ( $padma_child_installed ) : ?>
+							<span class="ps-status-badge">✓ <?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?></span>
+						<?php endif; ?>
+					</h4>
+					<p class="ps-theme-description"><?php esc_html_e( 'Sicheres Child-Theme für PS Padma. Perfekt für eigene Anpassungen und Custom Code, ohne Updates des Parent-Themes zu verlieren.', 'ps-update-manager' ); ?></p>
+					<?php if ( ! $padma_child_installed ) : ?>
+						<button type="button" class="ps-install-btn" data-slug="ps-padma-child" data-repo="Power-Source/ps-padma-child"><span class="icon">⬇</span> <?php esc_html_e( 'Jetzt installieren', 'ps-update-manager' ); ?></button>
+					<?php else : ?>
+						<button type="button" class="ps-install-btn" disabled><span class="icon">✓</span> <?php esc_html_e( 'Installiert', 'ps-update-manager' ); ?></button>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -150,32 +165,36 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 							<td>
 								<select id="default_theme" name="default_theme" class="regular-text">
 									<?php
-									// Sort themes: ps-padma-child first, then others alphabetically
+									// Put the recommended theme first.
 									$sorted_themes = array();
+									$padma_themes = array();
 									$other_themes = array();
 									
 									foreach ( $themes as $theme_name => $theme ) {
 										$theme_slug = $theme->get_stylesheet();
-										if ( 'ps-padma-child' === $theme_slug ) {
-											// Add ps-padma-child as first option
+										if ( 'upfront' === $theme_slug ) {
 											$sorted_themes[$theme_name] = $theme;
+										} elseif ( in_array( $theme_slug, array( 'ps-padma', 'ps-padma-child' ), true ) ) {
+											$padma_themes[$theme_name] = $theme;
 										} else {
 											$other_themes[$theme_name] = $theme;
 										}
 									}
 									
-									// Merge arrays: ps-padma-child first, then the rest
-									$sorted_themes = $sorted_themes + $other_themes;
+									// Keep the remaining themes in their existing order.
+									$sorted_themes = $sorted_themes + $padma_themes + $other_themes;
 									
 									foreach ( $sorted_themes as $theme_name => $theme ) {
 										$theme_slug = $theme->get_stylesheet();
 										$selected   = selected( $default_theme, $theme_slug, false );
-										$is_recommended = ( 'ps-padma-child' === $theme_slug );
+										$is_recommended = ( 'upfront' === $theme_slug );
 										
 										echo '<option value="' . esc_attr( $theme_slug ) . '"' . $selected . '>';
-										echo esc_html( $theme_name );
+										echo esc_html( $theme->get( 'Name' ) );
 										if ( $is_recommended ) {
 											echo ' [' . esc_html__( 'Empfohlen', 'ps-update-manager' ) . ']';
+										} elseif ( in_array( $theme_slug, array( 'ps-padma', 'ps-padma-child' ), true ) ) {
+											echo ' [' . esc_html__( 'Alternative', 'ps-update-manager' ) . ']';
 										}
 										echo '</option>' . "\n";
 									}
@@ -190,6 +209,26 @@ class PS_Manager_Default_Theme_Tool extends PS_Manager_Tool {
 
 					<?php submit_button( __( 'Speichern', 'ps-update-manager' ), 'primary', 'submit', false ); ?>
 				</form>
+			</div>
+			</div>
+			<aside class="ps-tool-sidebar">
+				<section class="ps-tool-card">
+					<h2><?php esc_html_e( 'Theme-Übersicht', 'ps-update-manager' ); ?></h2>
+					<ul class="ps-tool-status">
+						<li><strong><?php esc_html_e( 'Installierte Themes', 'ps-update-manager' ); ?></strong><span><?php echo esc_html( number_format_i18n( count( $themes ) ) ); ?></span></li>
+						<li><strong><?php esc_html_e( 'Gespeichertes Standard-Theme', 'ps-update-manager' ); ?></strong><span><?php
+							if ( empty( $saved_theme ) ) {
+								esc_html_e( 'Nicht festgelegt', 'ps-update-manager' );
+							} elseif ( isset( $themes[ $saved_theme ] ) ) {
+								echo esc_html( $themes[ $saved_theme ]->get( 'Name' ) );
+							} else {
+								echo esc_html( sprintf( __( '%s (nicht installiert)', 'ps-update-manager' ), $saved_theme ) );
+							}
+						?></span></li>
+					</ul>
+					<p class="description"><?php esc_html_e( 'Eine vorgeschlagene Auswahl wird erst nach dem Speichern zum Standard für neue Websites.', 'ps-update-manager' ); ?></p>
+				</section>
+			</aside>
 			</div>
 		</div>
 		<?php

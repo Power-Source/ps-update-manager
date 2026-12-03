@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PSOURCE Manager 1.3.6\n"
+"Project-Id-Version: PSOURCE Manager 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ps-update-manager\n"
 "Last-Translator: PSource\n"
 "Language-Team: English <LL@li.org>\n"
@@ -1728,6 +1728,22 @@ msgstr "The push service accepted the test signal. Display in the browser is not
 msgid "Web-Push"
 msgstr "Web Push"
 
+#: includes/tools/class-push-tool.php:83
+msgid "PSOURCE Push Management"
+msgstr "PSOURCE Push Management"
+
+#: includes/tools/class-push-tool.php:144
+msgid "Systemstatus"
+msgstr "System status"
+
+#: includes/tools/class-push-tool.php:157
+msgid "Einrichtung"
+msgstr "Setup"
+
+#: includes/tools/class-push-tool.php:134
+msgid "Datenschutz und Deinstallation"
+msgstr "Privacy and uninstall"
+
 #: includes/tools/class-push-tool.php:13
 msgid "Zentrale Browser-Benachrichtigungen für unterstützte Plugins."
 msgstr "Central browser notifications for supported plugins."
@@ -1888,3 +1904,115 @@ msgstr "Website channels remain on their respective websites. Browser permission
 #: includes/tools/class-push-tool.php:144
 msgid "Ungültige Einstellung für netzwerkweite Kanäle."
 msgstr "Invalid setting for network-wide channels."
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Upfront – erste Empfehlung"
+msgstr "Upfront – first choice"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Das empfohlene Theme für neue PSOURCE-Websites."
+msgstr "The recommended theme for new PSOURCE websites."
+
+#: includes/tools/class-default-theme-tool.php
+msgid "PS Padma – zweite Empfehlung"
+msgstr "PS Padma – second choice"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Alternative"
+msgstr "Alternative"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Theme-Übersicht"
+msgstr "Theme overview"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Installierte Themes"
+msgstr "Installed themes"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Gespeichertes Standard-Theme"
+msgstr "Saved default theme"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Nicht festgelegt"
+msgstr "Not configured"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "%s (nicht installiert)"
+msgstr "%s (not installed)"
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Eine vorgeschlagene Auswahl wird erst nach dem Speichern zum Standard für neue Websites."
+msgstr "A suggested selection becomes the default for new websites only after saving."
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Konfigurationsstatus"
+msgstr "Configuration status"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Akzeptanz: Netzwerkvorgabe"
+msgstr "Acceptance: network default"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Geltungsbereich"
+msgstr "Scope"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Netzwerktext"
+msgstr "Network text"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Text"
+msgstr "Text"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Nicht hinterlegt"
+msgstr "Not provided"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Hinterlegt"
+msgstr "Provided"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Ja"
+msgstr "Yes"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Nein"
+msgstr "No"
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Im Modus „Pro Unterseite“ werden die Einstellungen der jeweiligen Unterseite verwendet."
+msgstr "In per-site mode, each site's own settings apply."
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Diese Übersicht zeigt gespeicherte Einstellungen, keine dokumentierten Zustimmungen."
+msgstr "This overview shows saved settings, not recorded consent."
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Unterseiten werden ausgewertet …"
+msgstr "Analyzing sites …"
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Die Statistik konnte nicht geladen werden. Bitte versuche es erneut."
+msgstr "Statistics could not be loaded. Please try again."
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Datenschutz im Netzwerk"
+msgstr "Network privacy"
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Zählt aktive Websites einschließlich der Hauptseite nach ihrer gespeicherten Datenschutzstufe. Websites ohne gespeicherte Stufe gelten als öffentlich."
+msgstr "Counts active websites, including the main site, by their saved privacy level. Websites without a saved level count as public."
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Statistik laden"
+msgstr "Load statistics"
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Unbekannte Stufe"
+msgstr "Unknown level"
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Websites insgesamt"
+msgstr "Total websites"

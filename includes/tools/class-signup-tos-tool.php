@@ -48,20 +48,24 @@ class PS_Manager_Signup_TOS_Tool extends PS_Manager_Tool {
 	public function render() {
 		$mode = $this->get_tos_mode();
 		$tos_content = $this->get_tos_content();
-		$allow_override = get_site_option( 'ps_manager_tos_allow_override', false );
+		$mode_labels = array(
+			'global'               => __( 'Global (Netzwerkweit)', 'ps-update-manager' ),
+			'global-with-override' => __( 'Global mit Unterseiten-Überschreibung', 'ps-update-manager' ),
+			'per-site'             => __( 'Pro Unterseite', 'ps-update-manager' ),
+		);
 
 		?>
-		<div class="ps-manager-tool-settings">
-			<p class="description">
-				<?php
-				if ( is_multisite() ) {
-					esc_html_e( 'Konfiguriere Nutzungsbedingungen für dein Netzwerk.', 'ps-update-manager' );
-				} else {
-					esc_html_e( 'Konfiguriere Nutzungsbedingungen für deine Website.', 'ps-update-manager' );
-				}
-				?>
-			</p>
-
+		<div class="ps-manager-tool-settings ps-tool-overview">
+			<div class="ps-tool-hero">
+				<span class="dashicons dashicons-admin-page ps-tool-hero-icon" aria-hidden="true"></span>
+				<div>
+					<h2><?php esc_html_e( 'Nutzungsbedingungen', 'ps-update-manager' ); ?></h2>
+					<p><?php echo is_multisite() ? esc_html__( 'Konfiguriere Nutzungsbedingungen für dein Netzwerk.', 'ps-update-manager' ) : esc_html__( 'Konfiguriere Nutzungsbedingungen für deine Website.', 'ps-update-manager' ); ?></p>
+				</div>
+			</div>
+			<div class="ps-tool-layout">
+			<section class="ps-tool-card">
+			<h2><?php esc_html_e( 'Einstellungen', 'ps-update-manager' ); ?></h2>
 			<form method="post" action="" class="ps-manager-tool-form">
 				<?php wp_nonce_field( 'ps_manager_tool_save', 'ps_manager_tool_nonce' ); ?>
 				<?php wp_referer_field(); ?>
@@ -140,6 +144,24 @@ class PS_Manager_Signup_TOS_Tool extends PS_Manager_Tool {
 
 				<?php submit_button( __( 'Speichern', 'ps-update-manager' ), 'primary', 'submit', false ); ?>
 			</form>
+			</section>
+			<aside class="ps-tool-sidebar">
+				<section class="ps-tool-card">
+					<h2><?php esc_html_e( 'Konfigurationsstatus', 'ps-update-manager' ); ?></h2>
+					<ul class="ps-tool-status">
+						<?php if ( is_multisite() ) : ?>
+						<li><strong><?php esc_html_e( 'Geltungsbereich', 'ps-update-manager' ); ?></strong><span><?php echo esc_html( isset( $mode_labels[ $mode ] ) ? $mode_labels[ $mode ] : $mode ); ?></span></li>
+						<?php endif; ?>
+						<li><strong><?php echo is_multisite() ? esc_html__( 'Netzwerktext', 'ps-update-manager' ) : esc_html__( 'Text', 'ps-update-manager' ); ?></strong><span><?php echo empty( $tos_content ) ? esc_html__( 'Nicht hinterlegt', 'ps-update-manager' ) : esc_html__( 'Hinterlegt', 'ps-update-manager' ); ?></span></li>
+						<li><strong><?php echo is_multisite() ? esc_html__( 'Akzeptanz: Netzwerkvorgabe', 'ps-update-manager' ) : esc_html__( 'Akzeptanz erforderlich', 'ps-update-manager' ); ?></strong><span><?php echo $this->tos_required() ? esc_html__( 'Ja', 'ps-update-manager' ) : esc_html__( 'Nein', 'ps-update-manager' ); ?></span></li>
+					</ul>
+					<?php if ( is_multisite() && 'per-site' === $mode ) : ?>
+						<p class="description"><?php esc_html_e( 'Im Modus „Pro Unterseite“ werden die Einstellungen der jeweiligen Unterseite verwendet.', 'ps-update-manager' ); ?></p>
+					<?php endif; ?>
+					<p class="description"><?php esc_html_e( 'Diese Übersicht zeigt gespeicherte Einstellungen, keine dokumentierten Zustimmungen.', 'ps-update-manager' ); ?></p>
+				</section>
+			</aside>
+			</div>
 		</div>
 		<?php
 	}

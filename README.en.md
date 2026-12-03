@@ -1,6 +1,6 @@
 [Deutsch](README.md) | **English**
 
-[![Version](https://img.shields.io/badge/Version-1.4.0-2271b1?style=flat-square)](readme.txt)
+[![Version](https://img.shields.io/badge/Version-1.4.1-2271b1?style=flat-square)](readme.txt)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-bis%207.1.4-21759b?style=flat-square&logo=wordpress&logoColor=white)
 ![ClassicPress](https://img.shields.io/badge/ClassicPress-2.7.4%2B-03768e?style=flat-square)
@@ -17,18 +17,39 @@
 
 ---
 
+## New in 1.4.1: PSOURCE Push Management
+
+A shared Web Push hub for supported plugins, without a separate push-provider
+account. Members choose their own channels and are asked for browser
+permission after saving. The manager sends an empty signal; content and access
+are checked again on the website when needed. Previews are disabled by default.
+
+![Network Web Push settings](docs/assets/images/manual/web-push.png)
+
+- **PS Chat:** enabled chat types become selectable channels.
+- **PS Community:** five independently enabled, site-local areas for the
+  public wall, personal alerts, group events, projects and forums.
+- **Multisite:** subscribe to network channels per site or on the network's
+  main site; site channels remain local.
+- **Embedding:** place `[psource_push_management_settings]` on a page or in a
+  shortcode-capable widget.
+
+Web Push requires HTTPS, OpenSSL, a supported browser and working Cron;
+delivery is not guaranteed. The integrations require compatible current
+versions of the respective plugins. See the [illustrated manual in German](docs/HANDBUCH.md),
+[setup and privacy guide](docs/WEB-PUSH.md) and
+[developer reference](docs/development/API.md#psource-push-management).
+
 ## New in 1.4.0
 
 - The official catalog now includes **PS Pen & Paper (Beta)** with a reminder to back up important game data.
 - Reciprocal compatibility recommendations link PS Pen & Paper to **PS Chat**, **PS Community** and **PS Events**.
 
-The upcoming release also adds optional [Web Push](docs/WEB-PUSH.md) for supported plugins.
-
 ## More than an updater
 
 **PSOURCE Manager** is the central control point for all PSOURCE plugins and themes on a ClassicPress installation – whether single site or multisite network. Instead of maintaining every product individually, everything runs through one dashboard: discover, install, update, assign permissions and manage network tools.
 
-The plugin automatically scans the installation for official PSOURCE products (whitelisted via a signed manifest), pulls updates directly from the GitHub releases of the respective repositories, and integrates seamlessly with the native ClassicPress update UI.
+The plugin automatically scans the installation for official PSOURCE products using the bundled manifest, pulls updates directly from the GitHub releases of the respective repositories, and integrates seamlessly with the native ClassicPress update UI.
 
 ## Highlights
 
@@ -72,7 +93,10 @@ There's also a fine-grained permission system under **PS MANAGER → Settings**,
 2. Activate **PSOURCE Manager** in the plugins screen (network-wide activation is recommended for multisite).
 3. The dashboard is then available under **PS MANAGER** in the admin menu.
 4. Open **PS MANAGER → PSOURCE Catalog** to discover and install further official PSOURCE plugins and themes.
-5. Adjust the permissions per role under **PS MANAGER → Settings** if needed.
+5. On multisite, network administrators can adjust permissions per role under **PS MANAGER → Settings** if needed.
+
+For detailed instructions see the [illustrated manual](docs/HANDBUCH.md) and
+the [documentation index](docs/README.md) (currently in German).
 
 ## How updates work
 
@@ -117,7 +141,7 @@ add_action( 'ps_update_manager_init', function( $manager ) {
 } );
 ```
 
-More details and examples can be found in [`docs/PLUGIN-INTEGRATION.md`](docs/PLUGIN-INTEGRATION.md) and in the [`examples/`](examples/) folder.
+More details and examples can be found in the [developer documentation](docs/development/README.md) and in the [`examples/`](examples/) folder.
 
 ### Project structure
 

@@ -1,6 +1,6 @@
 **Deutsch** | [English](README.en.md)
 
-[![Version](https://img.shields.io/badge/Version-1.4.0-2271b1?style=flat-square)](readme.txt)
+[![Version](https://img.shields.io/badge/Version-1.4.1-2271b1?style=flat-square)](readme.txt)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-bis%207.1.4-21759b?style=flat-square&logo=wordpress&logoColor=white)
 ![ClassicPress](https://img.shields.io/badge/ClassicPress-2.7.4%2B-03768e?style=flat-square)
@@ -17,10 +17,30 @@
 
 ---
 
-## Neu in 1.4.1
+## Neu in 1.4.1: PSOURCE Push Management
 
-- Optionale Web-Push-Zentrale mit Netzwerksteuerung und Verwaltung der Browser-Abonnements.
-- [Einrichtung](docs/WEB-PUSH.md) und [API-, Hook- und Cron-Referenz](docs/dev.md#psource-push-management) für Plugins mit eigenen Benachrichtigungskanälen.
+Eine gemeinsame Web-Push-Zentrale für unterstützte Plugins – ohne separates
+Push-Anbieterkonto. Mitglieder wählen ihre Kanäle selbst und erteilen die
+Browserfreigabe erst nach dem Speichern. Der Manager sendet ein inhaltsloses
+Signal; Inhalte und Rechte werden bei Bedarf auf der Website erneut geprüft.
+Vorschauen sind standardmäßig aus.
+
+![Web-Push-Einstellungen im Netzwerk](docs/assets/images/manual/web-push.png)
+
+- **PS Chat:** freigegebene Chat-Typen als auswählbare Kanäle.
+- **PS Community:** fünf pro Website freischaltbare Bereiche für öffentliche
+  Wall, persönliche Hinweise, Gruppenveranstaltungen, Projekte und Forum.
+- **Multisite:** netzwerkweite Kanäle je Website oder zentral auf der
+  Netzwerk-Hauptseite; Website-Kanäle bleiben lokal.
+- **Einbindung:** `[psource_push_management_settings]` auf einer Seite oder
+  in einem Shortcode-fähigen Widget.
+
+Web-Push benötigt HTTPS, OpenSSL, einen unterstützten Browser und funktionierenden
+Cron; die Zustellung ist nicht garantiert. Die Integration setzt entsprechend
+aktuelle Versionen der beteiligten Plugins voraus. Mehr im
+[bebilderten Handbuch](docs/HANDBUCH.md#web-push-nachrichten-die-mitglieder-selbst-auswählen),
+bei [Datenschutz und Einrichtung](docs/WEB-PUSH.md) und in der
+[Entwicklerreferenz](docs/development/API.md#psource-push-management).
 
 ## Neu in 1.4.0
 
@@ -31,7 +51,7 @@
 
 Der **PSOURCE Manager** ist die zentrale Schaltstelle für alle PSOURCE Plugins und Themes auf einer ClassicPress-Installation – egal ob Single-Site oder Multisite-Netzwerk. Statt jedes Produkt einzeln zu pflegen, läuft alles über ein Dashboard: Entdecken, Installieren, Aktualisieren, Berechtigungen vergeben und Netzwerk-Tools verwalten.
 
-Das Plugin scannt die Installation automatisch nach offiziellen PSOURCE-Produkten (Whitelist über ein signiertes Manifest), zieht Updates direkt aus den GitHub Releases der jeweiligen Repos und fügt sich dabei nahtlos in die native ClassicPress-Update-Oberfläche ein.
+Das Plugin scannt die Installation automatisch nach offiziellen PSOURCE-Produkten anhand des mitgelieferten Manifests, zieht Updates direkt aus den GitHub Releases der jeweiligen Repos und fügt sich dabei nahtlos in die native ClassicPress-Update-Oberfläche ein.
 
 ## Highlights
 
@@ -75,7 +95,10 @@ Zusätzlich gibt es unter **PS MANAGER → Einstellungen** ein feingranulares Be
 2. Aktiviere **PSOURCE Manager** im Pluginbereich (bei Multisite: netzwerkweite Aktivierung empfohlen).
 3. Das Dashboard ist danach unter **PS MANAGER** im Adminmenü verfügbar.
 4. Öffne **PS MANAGER → PSOURCE Katalog**, um weitere offizielle PSOURCE Plugins und Themes zu entdecken und zu installieren.
-5. Passe unter **PS MANAGER → Einstellungen** bei Bedarf die Berechtigungen pro Rolle an.
+5. In einer Multisite kannst Du als Netzwerkadministrator unter **PS MANAGER → Einstellungen** bei Bedarf die Berechtigungen pro Rolle anpassen.
+
+Alle Schritte und Werkzeuge erklärt das [bebilderte Handbuch](docs/HANDBUCH.md);
+die [Dokumentationsübersicht](docs/README.md) führt auch zu den Entwicklerunterlagen.
 
 ## Wie Updates funktionieren
 
@@ -120,7 +143,7 @@ add_action( 'ps_update_manager_init', function( $manager ) {
 } );
 ```
 
-Weitere Details und Beispiele findest Du in [`docs/PLUGIN-INTEGRATION.md`](docs/PLUGIN-INTEGRATION.md) sowie im Ordner [`examples/`](examples/).
+Weitere Details und Beispiele findest Du in der [Entwicklungsübersicht](docs/development/README.md) sowie im Ordner [`examples/`](examples/).
 
 ### Projektstruktur
 

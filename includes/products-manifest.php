@@ -29,6 +29,8 @@ return array(
 			'cp-defender' => 'Sicherheitsüberprüfungen und Empfehlungen für deine ClassicPress-Installation',
 			'psource-branding' => 'White-Label-Optionen für deine ClassicPress-Seite',
 			'ps-snapshot' => 'Schnelle Backup-Snapshots deiner Datenbank und Webseite erstellen und verwalten',
+			'ps-chat' => 'Ergänze die Push-Zentrale optional um Chat-Benachrichtigungen',
+			'ps-community' => 'Ergänze die Push-Zentrale optional um Community-Benachrichtigungen',
 		),
 	),
 
@@ -294,6 +296,7 @@ return array(
 		'compatible_with' => array(
 			'bonips' => 'Belohne Aktivitäten, Forenbeiträge, Gruppen und Freundschaften mit Punkten',
 			'pen-and-classicpress' => 'Ergänze Pen-and-Paper-Spielrunden mit Profilen, Freunden, Inventar, Wirtschaft und Handel',
+			'ps-update-manager' => 'Nutze optional zentrale Web-Push-Benachrichtigungen für Community-Aktivitäten',
 		),
 	),
 
@@ -454,6 +457,7 @@ return array(
 		'compatible_with' => array(
 			'ps-support' => 'Ermögliche private Supportchats mit Deinem Support-Team',
 			'pen-and-classicpress' => 'Ermögliche Rundenchats am virtuellen Pen-and-Paper-Spieltisch',
+			'ps-update-manager' => 'Nutze optional zentrale Web-Push-Benachrichtigungen für Chats',
 		),
 	),
 

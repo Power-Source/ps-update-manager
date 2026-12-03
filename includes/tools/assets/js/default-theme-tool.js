@@ -1,6 +1,6 @@
 /**
  * Default Theme Tool - JavaScript
- * Handles installation of recommended themes (PS Padma, PS Padma Child)
+ * Handles installation of recommended themes.
  */
 
 (function($) {

@@ -1,8 +1,3 @@
----
-layout: psource-theme
-title: "PSOURCE"
----
-
 <h2 align="center" style="color:#38c2bb;">📚 PSOURCE</h2>
 
 <div class="menu">

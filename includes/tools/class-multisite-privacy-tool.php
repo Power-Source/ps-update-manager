@@ -80,6 +80,7 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 
 		// AJAX: batch sync for smoother UX
 		add_action( 'wp_ajax_ps_privacy_sync_batch', array( $this, 'ajax_sync_batch' ) );
+		add_action( 'wp_ajax_ps_privacy_stats_batch', array( $this, 'ajax_privacy_stats_batch' ) );
 
 		// Add privacy selector on site settings (Unterseiten)
 		add_action( 'blog_privacy_selector', array( $this, 'render_site_privacy_selector' ) );
@@ -101,6 +102,48 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 		// Frontend privacy enforcement
 		add_filter( 'wp_authenticate', array( $this, 'check_privacy' ), 1, 2 );
 		add_filter( 'template_redirect', array( $this, 'enforce_privacy' ), 1 );
+	}
+
+	/**
+	 * Count privacy settings in a small batch to avoid loading an entire network at once.
+	 */
+	public function get_privacy_stats_batch( $offset ) {
+		$sites = get_sites( array(
+			'network_id' => get_current_network_id(),
+			'fields'     => 'ids',
+			'number'     => 50,
+			'offset'     => $offset,
+			'orderby'    => 'id',
+			'order'      => 'ASC',
+			'deleted'    => 0,
+			'archived'   => 0,
+			'spam'       => 0,
+		) );
+		$counts = array_fill_keys( array( '1', '0', '-1', '-2', '-3', '-4', 'other' ), 0 );
+		foreach ( $sites as $site_id ) {
+			$privacy = (string) get_blog_option( $site_id, 'blog_privacy', '1' );
+			if ( ! array_key_exists( $privacy, $counts ) ) {
+				$privacy = 'other';
+			}
+			++$counts[ $privacy ];
+		}
+		return array(
+			'counts' => $counts,
+			'processed' => count( $sites ),
+			'more' => count( $sites ) === 50,
+		);
+	}
+
+	public function ajax_privacy_stats_batch() {
+		if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Keine Berechtigung.', 'ps-update-manager' ) ), 403 );
+		}
+		check_ajax_referer( 'ps_privacy_stats', 'nonce' );
+		$offset = isset( $_POST['offset'] ) && is_string( $_POST['offset'] ) ? wp_unslash( $_POST['offset'] ) : '';
+		if ( ! ctype_digit( $offset ) || strlen( $offset ) > 9 ) {
+			wp_send_json_error( array( 'message' => __( 'Ungültige Anfrage.', 'ps-update-manager' ) ), 400 );
+		}
+		wp_send_json_success( $this->get_privacy_stats_batch( (int) $offset ) );
 	}
 
 	/**
@@ -604,7 +647,7 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 				'ps-manager-privacy',
 				plugins_url( 'includes/tools/assets/js/privacy-admin.js', dirname( dirname( __FILE__ ) ) ),
 				array( 'jquery' ),
-				PS_UPDATE_MANAGER_VERSION,
+				(string) filemtime( PS_UPDATE_MANAGER_DIR . 'includes/tools/assets/js/privacy-admin.js' ),
 				true
 			);
 		}
@@ -745,12 +788,17 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 		$default_privacy = get_site_option( 'default_blog_privacy', '1' );
 
 		?>
-		<div class="ps-privacy-tool-settings">
+		<div class="ps-tool-overview">
+			<div class="ps-tool-hero">
+				<span class="dashicons dashicons-lock ps-tool-hero-icon" aria-hidden="true"></span>
+				<div>
+					<h2><?php esc_html_e( 'Multisite-Datenschutz', 'ps-update-manager' ); ?></h2>
+					<p><?php esc_html_e( 'Lege fest, welche Datenschutzstufen für Blogs im Netzwerk verfügbar sein sollen.', 'ps-update-manager' ); ?></p>
+				</div>
+			</div>
+			<div class="ps-tool-layout">
+			<section class="ps-privacy-tool-settings ps-tool-card">
 			<h2><?php esc_html_e( 'Blog-Datenschutz-Einstellungen', 'ps-update-manager' ); ?></h2>
-			<p class="description">
-				<?php esc_html_e( 'Lege fest, welche Datenschutzstufen für Blogs im Netzwerk verfügbar sein sollen.', 'ps-update-manager' ); ?>
-			</p>
-
 			<form method="post" action="">
 				<?php wp_nonce_field( 'ps_privacy_settings', 'ps_privacy_nonce' ); ?>
 				
@@ -843,7 +891,7 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 						<td>
 							<?php $override = get_site_option( 'privacy_override', 'no' ); ?>
 							<label>
-								<input type="checkbox" name="privacy_override" value="yes" <?php checked( $override, 'yes' ); ?> />
+								<input type="checkbox" id="privacy_override" name="privacy_override" value="yes" <?php checked( $override, 'yes' ); ?> />
 								<?php esc_html_e( 'Wenn aktiviert, erscheinen die Datenschutzoptionen in den Unterseiten (Einstellungen → Lesen).', 'ps-update-manager' ); ?>
 							</label>
 						</td>
@@ -852,10 +900,29 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 
 				<?php submit_button( __( 'Einstellungen speichern', 'ps-update-manager' ) ); ?>
 			</form>
+		</section>
+		<aside class="ps-tool-sidebar">
+			<section class="ps-tool-card" id="ps-privacy-stats"
+				data-nonce="<?php echo esc_attr( wp_create_nonce( 'ps_privacy_stats' ) ); ?>"
+				data-loading="<?php esc_attr_e( 'Unterseiten werden ausgewertet …', 'ps-update-manager' ); ?>"
+				data-error="<?php esc_attr_e( 'Die Statistik konnte nicht geladen werden. Bitte versuche es erneut.', 'ps-update-manager' ); ?>">
+				<h2><?php esc_html_e( 'Datenschutz im Netzwerk', 'ps-update-manager' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Zählt aktive Websites einschließlich der Hauptseite nach ihrer gespeicherten Datenschutzstufe. Websites ohne gespeicherte Stufe gelten als öffentlich.', 'ps-update-manager' ); ?></p>
+				<button type="button" class="button" id="ps-privacy-stats-load"><?php esc_html_e( 'Statistik laden', 'ps-update-manager' ); ?></button>
+				<p id="ps-privacy-stats-message" role="status" aria-live="polite"></p>
+				<ul class="ps-tool-status" id="ps-privacy-stats-results" hidden>
+					<?php foreach ( $levels as $value => $level ) : ?>
+						<li><strong><?php echo esc_html( $level['label'] ); ?></strong><span data-level="<?php echo esc_attr( $value ); ?>">0</span></li>
+					<?php endforeach; ?>
+					<li><strong><?php esc_html_e( 'Unbekannte Stufe', 'ps-update-manager' ); ?></strong><span data-level="other">0</span></li>
+					<li><strong><?php esc_html_e( 'Websites insgesamt', 'ps-update-manager' ); ?></strong><span data-level="total">0</span></li>
+				</ul>
+			</section>
+		</aside>
 		</div>
 
-			<div id="ps-privacy-maintenance" class="ps-privacy-maintenance" style="background:#fff3cd;border:1px solid #ffeeba;padding:16px;border-radius:4px;margin-top:16px;">
-				<h2 style="margin-top:0;"><?php esc_html_e( 'Notfall-Wartung: Netzwerk-Synchronisierung', 'ps-update-manager' ); ?></h2>
+			<div id="ps-privacy-maintenance" class="ps-privacy-maintenance">
+				<h2><?php esc_html_e( 'Notfall-Wartung: Netzwerk-Synchronisierung', 'ps-update-manager' ); ?></h2>
 				<p class="description" style="margin-bottom:12px;">
 					<?php esc_html_e( 'Warnung: Das setzt alle Datenschutz-Einstellungen der Unterseiten auf den oben konfigurierten Standard zurück und synchronisiert die Sichtbarkeit (blog_public).', 'ps-update-manager' ); ?>
 				</p>
@@ -939,31 +1006,7 @@ class PS_Manager_Multisite_Privacy_Tool extends PS_Manager_Tool {
 						<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Synchronisierung fehlgeschlagen.', 'ps-update-manager' ); ?></p></div>
 					<?php endif; endif; ?>
 			</div>
-
-		<style>
-			.ps-privacy-tool-settings {
-				background: white;
-				padding: 20px;
-				margin-top: 20px;
-				border-radius: 4px;
-				box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-			}
-			
-			.ps-privacy-tool-settings h2 {
-				margin-top: 0;
-				padding-bottom: 10px;
-				border-bottom: 1px solid #ddd;
-			}
-			
-			.ps-privacy-tool-settings .form-table th {
-				padding: 20px 10px 20px 0;
-				vertical-align: top;
-			}
-			
-			.ps-privacy-tool-settings .form-table td {
-				padding: 15px 10px;
-			}
-		</style>
+		</div>
 		<?php
 	}
 

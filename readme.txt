@@ -5,7 +5,7 @@ Requires at least: 5.0
 Tested up to: 7.1
 ClassicPress: 2.7.4
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,8 @@ Vollständige Dokumentation findest du auf [GitHub](https://github.com/Power-Sou
 * Web-Push: Geräteweise Bündelung, begrenzte Wiederholungen bei vorübergehenden Fehlern und Testsignal für Administratoren.
 * Web-Push: Netzwerkweite Kanäle wahlweise je Website oder zentral auf der Netzwerk-Hauptseite abonnieren.
 * Web-Push: Datenschutzexport und -löschung, optionale Datenlöschung bei Deinstallation sowie erweiterte Fehlersuche.
+* Web-Push: Unterseiten können freigegebene Einstellungen unter „Einstellungen → Web-Push“ verwalten.
+* Dokumentation: Bebildertes Handbuch und strukturierte Entwicklerdokumentation ergänzt.
 
 = 1.4.0 =
 * Add: PS Pen & Paper (Beta) zum offiziellen Produktkatalog hinzugefügt, mit gegenseitigen Kompatibilitätsempfehlungen für PS Chat, PS Community und PS Events sowie einem Hinweis zur Sicherung wichtiger Spielstände.

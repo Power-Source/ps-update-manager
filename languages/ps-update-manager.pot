@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the PSOURCE Manager plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PSOURCE Manager 1.4.0\n"
+"Project-Id-Version: PSOURCE Manager 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ps-update-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1728,6 +1728,22 @@ msgstr ""
 msgid "Web-Push"
 msgstr ""
 
+#: includes/tools/class-push-tool.php:83
+msgid "PSOURCE Push Management"
+msgstr ""
+
+#: includes/tools/class-push-tool.php:144
+msgid "Systemstatus"
+msgstr ""
+
+#: includes/tools/class-push-tool.php:157
+msgid "Einrichtung"
+msgstr ""
+
+#: includes/tools/class-push-tool.php:134
+msgid "Datenschutz und Deinstallation"
+msgstr ""
+
 #: includes/tools/class-push-tool.php:13
 msgid "Zentrale Browser-Benachrichtigungen für unterstützte Plugins."
 msgstr ""
@@ -1887,4 +1903,116 @@ msgstr ""
 
 #: includes/tools/class-push-tool.php:144
 msgid "Ungültige Einstellung für netzwerkweite Kanäle."
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Upfront – erste Empfehlung"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Das empfohlene Theme für neue PSOURCE-Websites."
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "PS Padma – zweite Empfehlung"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Alternative"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Theme-Übersicht"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Installierte Themes"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Gespeichertes Standard-Theme"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Nicht festgelegt"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "%s (nicht installiert)"
+msgstr ""
+
+#: includes/tools/class-default-theme-tool.php
+msgid "Eine vorgeschlagene Auswahl wird erst nach dem Speichern zum Standard für neue Websites."
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Konfigurationsstatus"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Akzeptanz: Netzwerkvorgabe"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Geltungsbereich"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Netzwerktext"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Text"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Nicht hinterlegt"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Hinterlegt"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Ja"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Nein"
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Im Modus „Pro Unterseite“ werden die Einstellungen der jeweiligen Unterseite verwendet."
+msgstr ""
+
+#: includes/tools/class-signup-tos-tool.php
+msgid "Diese Übersicht zeigt gespeicherte Einstellungen, keine dokumentierten Zustimmungen."
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Unterseiten werden ausgewertet …"
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Die Statistik konnte nicht geladen werden. Bitte versuche es erneut."
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Datenschutz im Netzwerk"
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Zählt aktive Websites einschließlich der Hauptseite nach ihrer gespeicherten Datenschutzstufe. Websites ohne gespeicherte Stufe gelten als öffentlich."
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Statistik laden"
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Unbekannte Stufe"
+msgstr ""
+
+#: includes/tools/class-multisite-privacy-tool.php
+msgid "Websites insgesamt"
 msgstr ""

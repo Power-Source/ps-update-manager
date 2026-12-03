@@ -8,11 +8,22 @@ Das optionale Tool bündelt Browser-Abonnements für Plugins, die Push-Kanäle r
 2. Auf einer Seite oder in einem Shortcode-fähigen Widget den Shortcode `[psource_push_management_settings]` einfügen. Angemeldete Mitglieder können dort die verfügbaren Kanäle für ihren aktuellen Browser auswählen.
 3. Änderungen mit **Benachrichtigungen speichern** übernehmen. Erst wenn mindestens ein Kanal ausgewählt und noch keine Berechtigung erteilt wurde, fragt der Browser nach der Freigabe. Ein Kanal erscheint erst, wenn ein aktives Plugin ihn registriert und das Mitglied berechtigt ist.
 
+Website-Administratoren finden bei Netzwerkaktivierung des Managers unter
+**Einstellungen → Web-Push** die Einstellungen ihrer Website. Wenn die
+Netzwerkverwaltung Web-Push und Unterseiten-Überschreibungen erlaubt, können
+sie die Netzwerkeinstellung übernehmen oder Web-Push für ihre Website
+deaktivieren und die Vorschau individuell einstellen. Andernfalls zeigt die
+Seite an, dass die Netzwerkverwaltung die Einstellung zentral steuert. Eine
+Unterseite kann Web-Push nicht gegen einen deaktivierten Netzwerk-Hauptschalter
+aktivieren.
+
 In einer Netzwerkaktivierung wählt die Netzwerkverwaltung unter **Netzwerkweite Kanäle abonnieren**, ob solche Kanäle **auf jeder Website** oder **nur auf der Netzwerk-Hauptseite** verfügbar sind. Der Standard ist die bisherige Auswahl pro Website. Website-Kanäle bleiben auf ihrer jeweiligen Website. Die Option gilt nur für Kanäle, die das jeweilige Plugin als netzwerkweit kennzeichnet.
 
 Für die zentrale Variante muss der Shortcode auf einer zugänglichen Seite der Netzwerk-Hauptseite stehen. Mitglieder müssen die gewünschten Netzwerk-Kanäle dort selbst abonnieren; bestehende Abos von Unterseiten werden nicht automatisch übertragen. Solange die zentrale Variante aktiv ist, erhalten diese alten Unterseiten-Abos für netzwerkweite Kanäle keine Benachrichtigungen. Sie bleiben gespeichert, bis sie entfernt werden. Bei Rückkehr zum Website-Modus können verbliebene Abos wieder aktiv werden.
 
 PS Chat bietet bereits passende Kanäle. Dort müssen unter **PS-Chat → Einstellungen → PSOURCE Push Management** zusätzlich die gewünschten Chat-Typen aktiviert werden. Bei Netzwerkaktivierung von PS Chat gelten dessen Netzwerk-Hauptschalter und gegebenenfalls die Unterseiten-Überschreibungen zusätzlich zu den Einstellungen des Managers. Details stehen im PS-Chat-Handbuch.
+
+PS Community bietet unter **PS Community → Integrationen → PSOURCE Push Management** fünf separat aktivierbare Website-Kanäle für Wall, persönliche Benachrichtigungen, Gruppenveranstaltungen, Projekte und Forum. Sie bleiben auch bei zentralen Netzwerk-Kanälen lokal auf ihrer jeweiligen Website. Die Community-Integration verwendet neutrale Texte und prüft aktuelle Zugriffsrechte erneut; ihre Voraussetzungen und Einschränkungen stehen im PS-Community-Handbuch.
 
 Web-Push benötigt HTTPS, OpenSSL, einen unterstützten Browser und einen funktionierenden WordPress-/ClassicPress-Cron. Bei geringer Nutzung ist ein regelmäßig aufgerufener System-Cron für `wp-cron.php` empfehlenswert. Die Browserfreigabe gilt pro Origin und Browser; verschiedene Domains benötigen eigene Freigaben. Ein geschlossener Tab ist möglich, ein vollständig beendeter Browser garantiert aber keine Zustellung. Auf iOS können weitere Voraussetzungen des Browsers gelten.
 
@@ -48,7 +59,7 @@ Sichere den privaten und den öffentlichen VAPID-Schlüssel zusammen mit der Dat
 
 Die öffentliche Schnittstelle heißt **PSOURCE Push Management** und verwendet das Präfix `psource_push_management_`.
 Eine Referenz zu Funktionen, Actions und Cron-Abläufen steht in der
-[Entwicklerdokumentation](dev.md#psource-push-management).
+[Entwicklerdokumentation](development/API.md#psource-push-management).
 
 Kanäle müssen bei **jedem Request**, auch bei AJAX und Cron, registriert werden. Ein Kanal benötigt eine eindeutige ID, einen übersetzbaren Namen und zwei Callbacks. Optional kennzeichnet `scope` mit `network` einen netzwerkweit gemeinsamen Kanal; ohne diese Angabe gilt `site`. Die Kennzeichnung betrifft die Verfügbarkeit des Abos, ersetzt aber nicht die netzwerkweite Ereignisverteilung und Berechtigungsprüfung des Plugins:
 
