@@ -49,11 +49,13 @@ class PS_Manager_Tool_Manager {
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/tools/class-default-theme-tool.php';
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/tools/class-signup-tos-tool.php';
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/tools/class-multisite-privacy-tool.php';
+		require_once PS_UPDATE_MANAGER_DIR . 'includes/tools/class-push-tool.php';
 
 		// Register tools
 		$this->register_tool( 'PS_Manager_Default_Theme_Tool' );
 		$this->register_tool( 'PS_Manager_Signup_TOS_Tool' );
 		$this->register_tool( 'PS_Manager_Multisite_Privacy_Tool' );
+		$this->register_tool( 'PS_Manager_Push_Tool' );
 	}
 
 	/**

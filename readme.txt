@@ -52,6 +52,15 @@ Vollständige Dokumentation findest du auf [GitHub](https://github.com/Power-Sou
 
 == Changelog ==
 
+= 1.4.1 =
+* Neu: Optionale Web-Push-Zentrale als Manager-Tool für Single-Sites und Multisite-Netzwerke.
+* Web-Push: Netzwerkweite Steuerung mit optionaler Überschreibung für Unterseiten und einstellbaren Benachrichtigungsvorschauen.
+* Web-Push: Zentrale Verwaltung der Browser-Abonnements und Benachrichtigungskanäle über einen Shortcode.
+* Entwickler: Schnittstelle und Dokumentation für Plugins, die eigene Push-Kanäle und Ereignisse bereitstellen.
+* Web-Push: Geräteweise Bündelung, begrenzte Wiederholungen bei vorübergehenden Fehlern und Testsignal für Administratoren.
+* Web-Push: Netzwerkweite Kanäle wahlweise je Website oder zentral auf der Netzwerk-Hauptseite abonnieren.
+* Web-Push: Datenschutzexport und -löschung, optionale Datenlöschung bei Deinstallation sowie erweiterte Fehlersuche.
+
 = 1.4.0 =
 * Add: PS Pen & Paper (Beta) zum offiziellen Produktkatalog hinzugefügt, mit gegenseitigen Kompatibilitätsempfehlungen für PS Chat, PS Community und PS Events sowie einem Hinweis zur Sicherung wichtiger Spielstände.
 

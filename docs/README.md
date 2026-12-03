@@ -1,5 +1,7 @@
 # PS Update Manager
 
+Für Browser-Benachrichtigungen und die Plugin-Schnittstelle siehe [Web-Push](WEB-PUSH.md) und die [API-, Hook- und Cron-Referenz](dev.md#psource-push-management).
+
 **Zentraler Update-Manager für alle PSource Plugins und Themes**
 
 Ein leistungsstarkes ClassicPress-Plugin zur Verwaltung von Updates für deine eigenen Plugins und Themes direkt von GitHub - unabhängig vom ClassicPress.org Repository. Mit automatischer Erkennung via Manifest-System!

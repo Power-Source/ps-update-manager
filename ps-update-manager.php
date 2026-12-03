@@ -62,6 +62,9 @@ class PS_Update_Manager {
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/class-settings.php';
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/class-dependency-manager.php';
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/class-admin-dashboard.php';
+		require_once PS_UPDATE_MANAGER_DIR . 'includes/class-push-transport.php';
+		require_once PS_UPDATE_MANAGER_DIR . 'includes/class-push.php';
+		PS_Manager_Push::boot();
 		
 		// Tools System (NEU)
 		require_once PS_UPDATE_MANAGER_DIR . 'includes/tools/class-ps-tool.php';
@@ -165,6 +168,9 @@ ps_update_manager();
  * Plugin Deaktivierung - Aufräumen
  */
 register_deactivation_hook( __FILE__, function() {
+	wp_clear_scheduled_hook( PS_Manager_Push::CLEANUP );
+	wp_unschedule_hook( PS_Manager_Push::JOB );
+	wp_unschedule_hook( PS_Manager_Push::DEVICE_JOB );
 	// Cron-Job entfernen
 	$timestamp = wp_next_scheduled( 'ps_update_manager_daily_scan' );
 	if ( $timestamp ) {

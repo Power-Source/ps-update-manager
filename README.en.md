@@ -22,6 +22,8 @@
 - The official catalog now includes **PS Pen & Paper (Beta)** with a reminder to back up important game data.
 - Reciprocal compatibility recommendations link PS Pen & Paper to **PS Chat**, **PS Community** and **PS Events**.
 
+The upcoming release also adds optional [Web Push](docs/WEB-PUSH.md) for supported plugins.
+
 ## More than an updater
 
 **PSOURCE Manager** is the central control point for all PSOURCE plugins and themes on a ClassicPress installation – whether single site or multisite network. Instead of maintaining every product individually, everything runs through one dashboard: discover, install, update, assign permissions and manage network tools.
@@ -52,6 +54,7 @@ Under **PS MANAGER → Tools** you'll find standalone network tools that can be 
 | `Default Theme` | Defines which theme is automatically activated for new blog registrations, including recommendations for PSOURCE themes |
 | `Multisite Privacy` | Controls available privacy levels (public, private, password protected, members only, …) for subsites as well as network-wide synchronization |
 | `Terms of Service (TOS)` | Configures the acceptance requirement and text of the terms of service at registration – globally, with subsite override, or fully per subsite |
+| `Web Push` | Optional shared browser notifications for plugins that register their own channels |
 
 There's also a fine-grained permission system under **PS MANAGER → Settings**, letting you allow or block every single feature of the plugin per user role.
 

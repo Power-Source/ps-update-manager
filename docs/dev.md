@@ -1,5 +1,116 @@
 # PS Update Manager - Developer Documentation
 
+## PSOURCE Push Management
+
+Das optionale Tool stellt anderen Plugins eine zentrale Schnittstelle für
+Browser-Benachrichtigungen bereit. Die Installation und Bedienung einschließlich
+des Shortcodes `[psource_push_management_settings]` stehen in
+[WEB-PUSH.md](WEB-PUSH.md). Ein integrierendes Plugin muss auch ohne aktiven
+Manager funktionieren und vor dem Aufruf mit `function_exists()` prüfen, ob
+die jeweilige Funktion verfügbar ist.
+
+### Ablauf
+
+1. Das Plugin registriert einen Kanal mit Name, Zugriffsprüfung und Renderer.
+   Die Registrierung gilt nur für die aktuelle Website und den aktuellen
+   Request. Sie muss auch bei AJAX und Cron erfolgen; dynamische Kanäle können
+   über die unten beschriebenen Actions aufgelöst werden.
+2. Ein angemeldetes Mitglied abonniert den Kanal über den Shortcode für seinen
+   aktuellen Browser. Das Plugin prüft die Berechtigung bei `subscribe`.
+3. Nach einem gespeicherten Ereignis ruft das Plugin `psource_push_management_send()`
+   für jeden Empfänger auf. Der Manager prüft `send`, speichert pro abonniertem
+   Gerät ein kurzlebiges Ereignis und plant einen gemeinsamen Cron-Auftrag pro
+   Gerät und Website, sofern noch keiner aussteht.
+4. Der Cron prüft `send` erneut und übermittelt ein **inhaltsloses** Signal an
+   den Browser-Push-Dienst. Der Service Worker ruft anschließend Ereignisse mit
+   der Browser-Anmeldung ab. Der Manager prüft `display` und ruft erst dann den
+   Renderer auf. Ohne abrufbare Ereignisse zeigt der Worker einen neutralen Hinweis.
+
+Der Kontext enthält ausschließlich zur erneuten Prüfung nötige Kennungen,
+keine Geheimnisse oder Nachrichtentexte. Das Signal und ein Cron-Auftrag
+garantieren keine Zustellung: Der Browser, sein Push-Dienst, die Anmeldung und
+der Cron müssen verfügbar sein. Ereignisse verfallen nach fünf Minuten.
+
+### Öffentliche PHP-Funktionen
+
+| Funktion | Ergebnis und Bedeutung |
+|---|---|
+| `psource_push_management_register_channel( $id, $args )` | `true` oder `WP_Error`; registriert den Kanal für die aktuelle Website und den aktuellen Request. |
+| `psource_push_management_send( $channel, $user_id, $context )` | Anzahl eingeplanter Geräte oder `WP_Error`. `0` bedeutet, dass kein passendes Gerät abonniert ist. `$user_id` muss ein `int`, `$context` ein JSON-kodierbares Array mit höchstens 2048 Byte sein. |
+| `psource_push_management_subscribers( $channel )` | Array eindeutiger Benutzer-IDs der aktuellen Website oder `WP_Error`. Ein vorhandenes Abo ersetzt nicht die anschließende Berechtigungsprüfung. |
+| `psource_push_management_subscription_sites( $channel )` | Array abonnierender Website-IDs oder `WP_Error`; nur bei Netzwerkaktivierung des Managers und aktiviertem Netzwerk-Push. Für auflösbare `network`-Kanäle im zentralen Modus nur die Hauptseite; andernfalls muss der Aufrufer bei mehreren Netzwerken selbst auf das gewünschte Netzwerk und aktive Websites filtern. |
+
+Kanal-IDs beginnen mit einem Kleinbuchstaben oder einer Ziffer, dürfen nur
+Kleinbuchstaben, Ziffern, `_` und `-` enthalten und höchstens 120 Zeichen lang
+sein. IDs müssen pluginübergreifend eindeutig sein. `$args` enthält:
+
+- `label`: nicht leerer, übersetzbarer Anzeigename.
+- `scope`: optional `site` (Standard) oder `network`. Nur `network` unterliegt
+  der Netzwerkeinstellung für zentral auf der Hauptseite abonnierbare Kanäle;
+  die Kennzeichnung verteilt Ereignisse nicht automatisch.
+- `authorize`: Callback `function ( $user_id, $context, $phase )`, der
+  **ausschließlich** `true` oder `false` zurückgibt. `subscribe` erhält einen
+  leeren Kontext; `send` und `display` erhalten den Ereigniskontext.
+- `render`: Callback `function ( $user_id, $context )`; Rückgabe `false` oder
+  ein Array mit den Strings `title`, `body` und `url`. Die absolute URL muss
+  zur Origin der aktuellen Website gehören. HTML wird aus Texten entfernt;
+  Vorschauen sind standardmäßig deaktiviert.
+
+Bei `send` kann der aktuelle Benutzer der Absender sein oder ganz fehlen.
+Prüfe daher anhand der übergebenen Benutzer-ID und aktueller dauerhafter Daten,
+niemals anhand der aktuellen Anfrage-IP oder eines angenommenen
+Empfängerkontexts. Kann eine Berechtigung nicht zuverlässig geprüft werden,
+gib `false` zurück. Bei `display` ist der Empfänger angemeldet; prüfe dort
+Zugriff und IP-Regeln erneut. Ein gelöschtes Ereignis oder ein entzogener
+Zugriff darf keine Vorschau liefern.
+
+Ein vollständiges Registrierungs- und Versandbeispiel steht im Abschnitt
+[Schnittstelle für Plugins](WEB-PUSH.md#schnittstelle-für-plugins).
+Verarbeite `WP_Error` ausdrücklich. Da ein Fehler nach bereits eingeplanten
+Geräten auftreten kann, ist ein pauschaler erneuter Aufruf nicht automatisch
+duplikatfrei.
+
+### Actions und interne Hooks
+
+| Hook | Argumente | Zweck |
+|---|---|---|
+| `psource_push_management_discover_channels` | `$user_id` | Vor der Anzeige des Shortcodes: dynamische Kanäle registrieren, die für diesen angemeldeten Benutzer infrage kommen. `authorize` prüft anschließend jedes Abo. |
+| `psource_push_management_resolve_channel` | `$channel` | Einen noch nicht registrierten dynamischen Kanal anhand seiner ID für diesen Request registrieren. Die ID allein ist kein Berechtigungsnachweis. |
+| `ps_manager_push_deliver_device` | `$device_id`, `$attempt` | Interner Einzel-Cron für ein Gerät und die aktuelle Website. |
+| `ps_manager_push_deliver` | `$event_id`, optional `$attempt` | Abwärtskompatibler interner Cron für bereits eingeplante Einzelereignisse. |
+| `ps_manager_push_cleanup` | keine | Interner täglicher Cron zum Löschen abgelaufener Ereignisse. |
+
+Die internen AJAX-Actions `ps_manager_push_save`,
+`ps_manager_push_status`, `ps_manager_push_pending` und `ps_manager_push_test` dienen der
+Browserverwaltung beziehungsweise dem authentifizierten Worker-Abruf und
+sind keine öffentliche Plugin-API. Ebenfalls intern sind die WordPress-Hooks
+`delete_user`, `wpmu_delete_user` und `admin_init` für Gerätebereinigung
+beziehungsweise Datenschutzhinweise. Der Service Worker verarbeitet
+`message`, `push` und `notificationclick`; diese Browser-Ereignisse sind keine
+WordPress-Actions.
+
+### Cron und Multisite
+
+`psource_push_management_send()` plant pro Gerät und Website einen einmaligen
+`ps_manager_push_deliver_device`-Aufruf, sofern noch keiner aussteht, und versucht, Cron
+anzustoßen. Ein täglicher `ps_manager_push_cleanup`-Aufruf wird bei aktiviertem
+Tool eingeplant. Bei wenig Verkehr sollte ein externer System-Cron regelmäßig
+die jeweilige `wp-cron.php` aufrufen; die Planung ersetzt keinen laufenden
+Cron. Bei Netzwerkfehlern, HTTP 429 oder 5xx erfolgen höchstens drei
+Wiederholungen nach 15, 30 und 60 Sekunden innerhalb der Ereignisgültigkeit.
+Der Geräteauftrag prüft höchstens 100 Ereignisse pro Durchlauf. Abgerufene
+Ereignisse werden in Seiten zu 20 verarbeitet; bei einer vollen
+Seite wird ein weiterer Geräteauftrag eingeplant. Bei deaktiviertem Tool, abgelaufenem Ereignis, entferntem Abo oder
+fehlender Berechtigung wird kein Signal gesendet.
+
+Geräte, Abonnements und Ereignisse liegen in drei Tabellen mit dem
+netzwerkweiten Datenbankpräfix; Abonnements und Ereignisse sind zusätzlich an
+eine Website gebunden. Nach `switch_to_blog()` muss der Kanal für die neue
+Website erneut registriert oder dynamisch auflösbar sein. Bei gemeinsamen
+Netzwerkereignissen muss das integrierende Plugin die Websites ermitteln, im
+jeweiligen Website-Kontext ausliefern und Einstellungen und Rechte erneut
+prüfen. Andere Plugins sollen weder Tabellen noch Cron-Hooks direkt verändern.
+
 ## PSOURCE Manifest (products-manifest.php)
 
 ### Übersicht

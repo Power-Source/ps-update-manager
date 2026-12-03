@@ -17,6 +17,11 @@
 
 ---
 
+## Neu in 1.4.1
+
+- Optionale Web-Push-Zentrale mit Netzwerksteuerung und Verwaltung der Browser-Abonnements.
+- [Einrichtung](docs/WEB-PUSH.md) und [API-, Hook- und Cron-Referenz](docs/dev.md#psource-push-management) für Plugins mit eigenen Benachrichtigungskanälen.
+
 ## Neu in 1.4.0
 
 - Der offizielle Katalog enthält jetzt **PS Pen & Paper (Beta)** mit einem Hinweis zur Sicherung wichtiger Spielstände.
@@ -52,6 +57,7 @@ Unter **PS MANAGER → Tools** stehen eigenständige Netzwerk-Tools zur Verfügu
 | `Standard-Theme` | Legt fest, welches Theme bei neuen Blog-Registrierungen automatisch aktiviert wird, inklusive Empfehlungen für PSOURCE-Themes |
 | `Multisite-Datenschutz` | Steuert verfügbare Datenschutzstufen (öffentlich, privat, passwortgeschützt, nur Mitglieder, …) für Unterseiten sowie Netzwerk-weite Synchronisierung |
 | `Nutzungsbedingungen (TOS)` | Konfiguriert Zustimmungspflicht und Text der Nutzungsbedingungen bei der Registrierung – global, mit Unterseiten-Überschreibung oder komplett pro Unterseite |
+| `Web-Push` | Optionales zentrales Framework für Browser-Benachrichtigungen unterstützter Plugins; [Einrichtung und Entwickler-Schnittstelle](docs/WEB-PUSH.md) |
 
 Zusätzlich gibt es unter **PS MANAGER → Einstellungen** ein feingranulares Berechtigungssystem, mit dem sich jede einzelne Funktion des Plugins pro Benutzerrolle freigeben oder sperren lässt.
 

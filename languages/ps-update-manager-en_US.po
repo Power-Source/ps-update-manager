@@ -874,6 +874,8 @@ msgstr "Go to synchronization in PS Manager"
 
 #: includes/tools/class-multisite-privacy-tool.php:176
 #: includes/tools/class-multisite-privacy-tool.php:215
+#: includes/tools/class-push-tool.php:107
+#: includes/tools/class-push-tool.php:114
 msgid "Keine Berechtigung."
 msgstr "No permission."
 
@@ -1245,3 +1247,644 @@ msgstr "Are you sure? The subsite-specific settings will be deleted."
 #: includes/tools/class-signup-tos-tool.php:517
 msgid "Überschreibung wurde zurückgesetzt. Die globalen Einstellungen werden nun verwendet."
 msgstr "The override has been reset. The global settings are now in use."
+
+#: includes/class-push-transport.php:42
+msgid "Für Web-Push wird die PHP-Erweiterung OpenSSL benötigt."
+msgstr "Web Push requires the PHP OpenSSL extension."
+
+#: includes/class-push-transport.php:46
+msgid "Der Web-Push-Schlüssel konnte nicht erstellt werden."
+msgstr "The Web Push key could not be generated."
+
+#: includes/class-push-transport.php:51
+msgid "Der Web-Push-Schlüssel konnte nicht überprüft werden."
+msgstr "The Web Push key could not be verified."
+
+#: includes/class-push-transport.php:106
+msgid "Der Push-Endpunkt ist ungültig oder wird nicht unterstützt."
+msgstr "The push endpoint is invalid or unsupported."
+
+#: includes/class-push-transport.php:110
+msgid "Die Web-Push-Schlüssel sind nicht verfügbar."
+msgstr "The Web Push keys are not available."
+
+#: includes/class-push-transport.php:116
+msgid "Für Web-Push wird eine gültige HTTPS-Website-Adresse benötigt."
+msgstr "Web Push requires a valid HTTPS website address."
+
+#: includes/class-push-transport.php:124
+msgid "Die Web-Push-Schlüssel sind ungültig."
+msgstr "The Web Push keys are invalid."
+
+#: includes/class-push-transport.php:134
+msgid "Die Push-Anfrage konnte nicht erstellt werden."
+msgstr "The push request could not be created."
+
+#: includes/class-push-transport.php:138
+msgid "Die Push-Anfrage konnte nicht signiert werden."
+msgstr "The push request could not be signed."
+
+#: includes/class-push-transport.php:142
+msgid "Die Signatur der Push-Anfrage ist ungültig."
+msgstr "The push request signature is invalid."
+
+#: includes/class-push-transport.php:157
+msgid "Der Push-Dienst ist nicht erreichbar."
+msgstr "The push service could not be reached."
+
+#: includes/class-push-transport.php:166
+msgid "Der Push-Dienst ist vorübergehend nicht verfügbar."
+msgstr "The push service is temporarily unavailable."
+
+#: includes/class-push-transport.php:168
+msgid "Der Push-Dienst hat die Anfrage abgelehnt."
+msgstr "The push service rejected the request."
+
+#: includes/class-push.php:33
+#: includes/class-push.php:41
+msgid "PSOURCE Web-Push"
+msgstr "PSOURCE Web Push"
+
+#: includes/class-push.php:64
+msgid "Die Push-Daten konnten nicht exportiert werden."
+msgstr "The push data could not be exported."
+
+#: includes/class-push.php:70
+msgid "Browser-Benachrichtigungen"
+msgstr "Browser notifications"
+
+#: includes/class-push.php:73
+msgid "Push-Endpunkt"
+msgstr "Push endpoint"
+
+#: includes/class-push.php:74
+msgid "Kanal"
+msgstr "Channel"
+
+#: includes/class-push.php:78
+msgid "Ereignisdaten"
+msgstr "Event data"
+
+#: includes/class-push.php:79
+msgid "Ablaufzeit (Unix)"
+msgstr "Expiry time (Unix)"
+
+#: includes/class-push.php:100
+msgid "Die Push-Daten konnten nicht gelöscht werden."
+msgstr "The push data could not be erased."
+
+#: includes/class-push.php:111
+msgid "Die Push-Daten konnten nicht vollständig gelöscht werden."
+msgstr "The push data could not be completely erased."
+
+#: includes/class-push.php:119
+msgid "Bei aktivierten Browser-Benachrichtigungen speichern wir den Push-Endpunkt des Browsers und die gewählten Benachrichtigungskanäle. Für die Zustellung werden die Push-Dienste des Browserherstellers verwendet. Mitglieder können Kanäle auf der Einstellungsseite abwählen oder die Browserberechtigung widerrufen."
+msgstr "When browser notifications are enabled, we store the browser's push endpoint and selected notification channels. The browser vendor's push services are used for delivery. Members can deselect channels on the settings page or revoke browser permission."
+
+#: includes/class-push.php:120
+msgid "Anstehende Ereignisse verfallen nach fünf Minuten und werden regelmäßig gelöscht. Vorschauen können auf Sperrbildschirmen sichtbar sein, wenn sie in den Einstellungen aktiviert sind. Bitte ergänze Verantwortlichen, Zweck und Rechtsgrundlage für deine Website."
+msgstr "Pending events expire after five minutes and are deleted regularly. If previews are enabled in the settings, they may be visible on lock screens. Please add the controller, purpose and legal basis for your website."
+
+#: includes/class-push.php:247
+#: includes/class-push.php:254
+msgid "Die Push-Datenbanktabellen konnten nicht erstellt werden."
+msgstr "The push database tables could not be created."
+
+#: includes/class-push.php:252
+#: includes/class-push.php:259
+msgid "Die Push-Datenbanktabellen sind unvollständig."
+msgstr "The push database tables are incomplete."
+
+#: includes/class-push.php:258
+#: includes/class-push.php:265
+msgid "Der Push-Datenbankindex ist nicht verfügbar."
+msgstr "The push database index is unavailable."
+
+#: includes/class-push.php:262
+#: includes/class-push.php:269
+msgid "Die Push-Datenbankversion konnte nicht gespeichert werden."
+msgstr "The push database version could not be saved."
+
+#: includes/class-push.php:287
+#: includes/class-push.php:294
+msgid "Die Push-Schlüssel konnten nicht gespeichert werden."
+msgstr "The push keys could not be saved."
+
+#: includes/class-push.php:308
+#: includes/class-push.php:315
+#: includes/class-push.php:317
+msgid "Der Push-Kanal ist ungültig oder bereits registriert."
+msgstr "The push channel is invalid or already registered."
+
+#: includes/class-push.php:346
+#: includes/class-push.php:377
+#: includes/class-push.php:403
+#: includes/class-push.php:654
+#: includes/class-push.php:655
+#: includes/class-push.php:659
+#: includes/class-push.php:353
+#: includes/class-push.php:384
+#: includes/class-push.php:410
+#: includes/class-push.php:671
+#: includes/class-push.php:363
+#: includes/class-push.php:394
+#: includes/class-push.php:429
+#: includes/class-push.php:690
+msgid "Web-Push ist nicht aktiviert."
+msgstr "Web Push is not enabled."
+
+#: includes/class-push.php:349
+#: includes/class-push.php:356
+#: includes/class-push.php:366
+msgid "Der Push-Kanal ist nicht verfügbar."
+msgstr "The push channel is unavailable."
+
+#: includes/class-push.php:359
+#: includes/class-push.php:366
+#: includes/class-push.php:376
+msgid "Die Push-Empfänger konnten nicht abgerufen werden."
+msgstr "The push recipients could not be retrieved."
+
+#: includes/class-push.php:373
+#: includes/class-push.php:380
+#: includes/class-push.php:390
+msgid "Der netzwerkweite Push-Kanal ist ungültig."
+msgstr "The network-wide push channel is invalid."
+
+#: includes/class-push.php:387
+#: includes/class-push.php:394
+#: includes/class-push.php:404
+msgid "Die Push-Websites konnten nicht abgerufen werden."
+msgstr "The push sites could not be retrieved."
+
+#: includes/class-push.php:407
+#: includes/class-push.php:414
+#: includes/class-push.php:433
+msgid "Das Push-Ereignis ist ungültig."
+msgstr "The push event is invalid."
+
+#: includes/class-push.php:411
+#: includes/class-push.php:418
+#: includes/class-push.php:437
+msgid "Die Push-Ereignisdaten sind ungültig oder zu groß."
+msgstr "The push event data is invalid or too large."
+
+#: includes/class-push.php:414
+#: includes/class-push.php:421
+#: includes/class-push.php:440
+msgid "Der Empfänger ist für diese Benachrichtigung nicht berechtigt."
+msgstr "The recipient is not authorized to receive this notification."
+
+#: includes/class-push.php:424
+#: includes/class-push.php:431
+#: includes/class-push.php:450
+msgid "Die Push-Abonnements konnten nicht abgerufen werden."
+msgstr "The push subscriptions could not be retrieved."
+
+#: includes/class-push.php:434
+#: includes/class-push.php:441
+#: includes/class-push.php:460
+msgid "Das Push-Ereignis konnte nicht gespeichert werden."
+msgstr "The push event could not be saved."
+
+#: includes/class-push.php:449
+#: includes/class-push.php:456
+#: includes/class-push.php:475
+msgid "Der Push-Versand konnte nicht eingeplant werden."
+msgstr "The push delivery could not be scheduled."
+
+#: includes/class-push.php:584
+#: includes/class-push.php:585
+#: includes/class-push.php:589
+#: includes/class-push.php:601
+#: includes/class-push.php:620
+msgid "Ungültiges Browser-Abonnement."
+msgstr "Invalid browser subscription."
+
+#: includes/class-push.php:591
+#: includes/class-push.php:720
+#: includes/class-push.php:592
+#: includes/class-push.php:721
+#: includes/class-push.php:596
+#: includes/class-push.php:725
+#: includes/class-push.php:608
+#: includes/class-push.php:737
+#: includes/class-push.php:627
+#: includes/class-push.php:756
+msgid "Web-Push ist nicht verfügbar."
+msgstr "Web Push is unavailable."
+
+#: includes/class-push.php:600
+#: includes/class-push.php:601
+#: includes/class-push.php:605
+#: includes/class-push.php:617
+#: includes/class-push.php:636
+msgid "Keine Berechtigung für den Push-Test."
+msgstr "You are not allowed to test push notifications."
+
+#: includes/class-push.php:611
+#: includes/class-push.php:612
+#: includes/class-push.php:616
+#: includes/class-push.php:628
+#: includes/class-push.php:647
+msgid "Das Browser-Abonnement konnte nicht geprüft werden."
+msgstr "The browser subscription could not be checked."
+
+#: includes/class-push.php:614
+#: includes/class-push.php:811
+#: includes/class-push.php:615
+#: includes/class-push.php:812
+#: includes/class-push.php:619
+#: includes/class-push.php:816
+#: includes/class-push.php:631
+#: includes/class-push.php:828
+#: includes/class-push.php:650
+#: includes/class-push.php:847
+msgid "Abonniere zuerst einen Kanal in diesem Browser."
+msgstr "First subscribe to a channel in this browser."
+
+#: includes/class-push.php:623
+#: includes/class-push.php:624
+#: includes/class-push.php:628
+#: includes/class-push.php:640
+#: includes/class-push.php:659
+msgid "Das Browser-Abonnement ist abgelaufen. Bitte abonniere erneut."
+msgstr "The browser subscription has expired. Please subscribe again."
+
+#: includes/class-push.php:639
+#: includes/class-push.php:686
+#: includes/class-push.php:640
+#: includes/class-push.php:687
+#: includes/class-push.php:644
+#: includes/class-push.php:691
+#: includes/class-push.php:656
+#: includes/class-push.php:703
+#: includes/class-push.php:675
+#: includes/class-push.php:722
+msgid "Die Abonnements konnten nicht geladen werden."
+msgstr "The subscriptions could not be loaded."
+
+#: includes/class-push.php:650
+#: includes/class-push.php:651
+#: includes/class-push.php:655
+#: includes/class-push.php:667
+#: includes/class-push.php:686
+msgid "Ungültige Push-Kanäle."
+msgstr "Invalid push channels."
+
+#: includes/class-push.php:659
+#: includes/class-push.php:660
+#: includes/class-push.php:664
+#: includes/class-push.php:676
+#: includes/class-push.php:695
+msgid "Ein ausgewählter Push-Kanal ist nicht verfügbar."
+msgstr "A selected push channel is unavailable."
+
+#: includes/class-push.php:671
+#: includes/class-push.php:672
+#: includes/class-push.php:676
+#: includes/class-push.php:688
+#: includes/class-push.php:707
+msgid "Das Browser-Abonnement konnte nicht gespeichert werden."
+msgstr "The browser subscription could not be saved."
+
+#: includes/class-push.php:677
+#: includes/class-push.php:678
+#: includes/class-push.php:682
+#: includes/class-push.php:694
+#: includes/class-push.php:713
+msgid "Die bisherigen Benachrichtigungen konnten nicht entfernt werden."
+msgstr "The previous notifications could not be removed."
+
+#: includes/class-push.php:681
+#: includes/class-push.php:682
+#: includes/class-push.php:686
+#: includes/class-push.php:698
+#: includes/class-push.php:717
+msgid "Die Abonnements konnten nicht gespeichert werden."
+msgstr "The subscriptions could not be saved."
+
+#: includes/class-push.php:695
+#: includes/class-push.php:702
+#: includes/class-push.php:696
+#: includes/class-push.php:703
+#: includes/class-push.php:700
+#: includes/class-push.php:707
+#: includes/class-push.php:712
+#: includes/class-push.php:719
+#: includes/class-push.php:731
+#: includes/class-push.php:738
+msgid "Die Abonnements konnten nicht vollständig gespeichert werden."
+msgstr "The subscriptions could not be saved completely."
+
+#: includes/class-push.php:708
+#: includes/class-push.php:709
+#: includes/class-push.php:713
+#: includes/class-push.php:725
+#: includes/class-push.php:744
+msgid "Der Abonnementstatus konnte nicht geprüft werden."
+msgstr "The subscription status could not be checked."
+
+#: includes/class-push.php:712
+#: includes/class-push.php:713
+#: includes/class-push.php:717
+#: includes/class-push.php:729
+#: includes/class-push.php:748
+msgid "Das Browser-Abonnement konnte nicht entfernt werden."
+msgstr "The browser subscription could not be removed."
+
+#: includes/class-push.php:732
+#: includes/class-push.php:733
+#: includes/class-push.php:737
+#: includes/class-push.php:749
+#: includes/class-push.php:768
+msgid "Benachrichtigungen konnten nicht abgerufen werden."
+msgstr "Notifications could not be retrieved."
+
+#: includes/class-push.php:739
+#: includes/class-push.php:740
+#: includes/class-push.php:744
+#: includes/class-push.php:756
+#: includes/class-push.php:775
+msgid "Die Benachrichtigung konnte nicht verarbeitet werden."
+msgstr "The notification could not be processed."
+
+#: includes/class-push.php:750
+#: includes/class-push.php:806
+#: includes/class-push.php:751
+#: includes/class-push.php:807
+#: includes/class-push.php:755
+#: includes/class-push.php:811
+#: includes/class-push.php:767
+#: includes/class-push.php:823
+#: includes/class-push.php:786
+#: includes/class-push.php:842
+msgid "Neue Benachrichtigung"
+msgstr "New notification"
+
+#: includes/class-push.php:751
+#: includes/class-push.php:807
+#: includes/class-push.php:752
+#: includes/class-push.php:808
+#: includes/class-push.php:756
+#: includes/class-push.php:812
+#: includes/class-push.php:768
+#: includes/class-push.php:824
+#: includes/class-push.php:787
+#: includes/class-push.php:843
+msgid "Öffne die Website, um sie anzusehen."
+msgstr "Open the website to view it."
+
+#: includes/class-push.php:780
+#: includes/class-push.php:781
+#: includes/class-push.php:785
+#: includes/class-push.php:797
+#: includes/class-push.php:816
+msgid "Web-Push benötigt eine sichere HTTPS-Verbindung."
+msgstr "Web Push requires a secure HTTPS connection."
+
+#: includes/class-push.php:784
+#: includes/class-push.php:785
+#: includes/class-push.php:789
+#: includes/class-push.php:801
+#: includes/class-push.php:820
+msgid "Web-Push ist nicht korrekt eingerichtet."
+msgstr "Web Push is not configured correctly."
+
+#: includes/class-push.php:800
+#: includes/class-push.php:801
+#: includes/class-push.php:805
+#: includes/class-push.php:817
+#: includes/class-push.php:836
+msgid "Benachrichtigungen speichern"
+msgstr "Save notifications"
+
+#: includes/class-push.php:801
+#: includes/class-push.php:802
+#: includes/class-push.php:806
+#: includes/class-push.php:818
+#: includes/class-push.php:837
+msgid "Benachrichtigungen gespeichert."
+msgstr "Notifications saved."
+
+#: includes/class-push.php:802
+#: includes/tools/class-push-tool.php:33
+#: includes/class-push.php:803
+#: includes/class-push.php:807
+#: includes/class-push.php:819
+#: includes/class-push.php:838
+msgid "Die Push-Einstellungen konnten nicht gespeichert werden."
+msgstr "The push settings could not be saved."
+
+#: includes/class-push.php:803
+#: includes/class-push.php:804
+#: includes/class-push.php:808
+#: includes/class-push.php:820
+#: includes/class-push.php:839
+msgid "Dieser Browser unterstützt Web-Push nicht."
+msgstr "This browser does not support Web Push."
+
+#: includes/class-push.php:804
+#: includes/class-push.php:805
+#: includes/class-push.php:809
+#: includes/class-push.php:821
+#: includes/class-push.php:840
+msgid "Die Browser-Berechtigung für Benachrichtigungen wurde nicht erteilt."
+msgstr "Browser permission for notifications was not granted."
+
+#: includes/class-push.php:805
+#: includes/class-push.php:806
+#: includes/class-push.php:810
+#: includes/class-push.php:822
+#: includes/class-push.php:841
+msgid "Das Browser-Abonnement konnte nicht aufgehoben werden."
+msgstr "The browser subscription could not be cancelled."
+
+#: includes/class-push.php:808
+#: includes/class-push.php:809
+#: includes/class-push.php:813
+#: includes/class-push.php:825
+#: includes/class-push.php:844
+msgid "Du hast mehrere neue Benachrichtigungen. Öffne die Website, um sie anzusehen."
+msgstr "You have several new notifications. Open the website to view them."
+
+#: includes/class-push.php:809
+#: includes/class-push.php:810
+#: includes/class-push.php:814
+#: includes/class-push.php:826
+#: includes/class-push.php:845
+msgid "Testsignal senden"
+msgstr "Send test signal"
+
+#: includes/class-push.php:810
+#: includes/class-push.php:811
+#: includes/class-push.php:815
+#: includes/class-push.php:827
+#: includes/class-push.php:846
+msgid "Das Testsignal wurde vom Push-Dienst angenommen. Die Anzeige im Browser ist nicht garantiert."
+msgstr "The push service accepted the test signal. Display in the browser is not guaranteed."
+
+#: includes/tools/class-push-tool.php:12
+msgid "Web-Push"
+msgstr "Web Push"
+
+#: includes/tools/class-push-tool.php:13
+msgid "Zentrale Browser-Benachrichtigungen für unterstützte Plugins."
+msgstr "Central browser notifications for supported plugins."
+
+#: includes/tools/class-push-tool.php:46
+msgid "Verwalte Browser-Benachrichtigungen für Plugins, die das Push-Framework unterstützen. Für die Zustellung werden die Push-Dienste der Browser verwendet."
+msgstr "Manage browser notifications for plugins supporting the push framework. Browser push services are used for delivery."
+
+#: includes/tools/class-push-tool.php:47
+msgid "Web-Push benötigt HTTPS, OpenSSL und einen funktionierenden Cron-Dienst."
+msgstr "Web Push requires HTTPS, OpenSSL and a working cron service."
+
+#: includes/tools/class-push-tool.php:48
+msgid "Mit dem Shortcode [psource_push_management_settings] können angemeldete Mitglieder ihre Kanäle auf einer Seite verwalten."
+msgstr "Use the [psource_push_management_settings] shortcode on a page to let signed-in members manage their channels."
+
+#: includes/tools/class-push-tool.php:49
+msgid "Administratoren können nach dem Abonnieren eines Kanals auf der Shortcode-Seite ein Testsignal an ihren aktuellen Browser senden."
+msgstr "After subscribing to a channel, administrators can send a test signal to their current browser on the shortcode page."
+
+#. translators: 1: HTTPS status, 2: OpenSSL status, 3: cron status.
+#: includes/tools/class-push-tool.php:54
+#, php-format
+msgid "Status: HTTPS %1$s, OpenSSL %2$s, WP-Cron %3$s."
+msgstr "Status: HTTPS %1$s, OpenSSL %2$s, WP-Cron %3$s."
+
+#: includes/tools/class-push-tool.php:55
+#: includes/tools/class-push-tool.php:56
+msgid "verfügbar"
+msgstr "available"
+
+#: includes/tools/class-push-tool.php:55
+#: includes/tools/class-push-tool.php:56
+msgid "nicht verfügbar"
+msgstr "unavailable"
+
+#: includes/tools/class-push-tool.php:57
+msgid "deaktiviert; externen Cron prüfen"
+msgstr "disabled; check external cron"
+
+#: includes/tools/class-push-tool.php:57
+msgid "aktiviert; Ausführung prüfen"
+msgstr "enabled; check execution"
+
+#: includes/tools/class-push-tool.php:63
+#, php-format
+msgid "Letzter Zustellfehler: %1$s (%2$s)."
+msgstr "Last delivery error: %1$s (%2$s)."
+
+#: includes/tools/class-push-tool.php:66
+#: includes/tools/class-push-tool.php:95
+#: includes/tools/class-push-tool.php:102
+msgid "Push-Daten und Schlüssel bei der Deinstallation endgültig löschen"
+msgstr "Permanently delete push data and keys on uninstall"
+
+#: includes/tools/class-push-tool.php:69
+#: includes/tools/class-push-tool.php:66
+msgid "Die Netzwerkverwaltung steuert diese Einstellung zentral."
+msgstr "The network administration controls this setting centrally."
+
+#: includes/tools/class-push-tool.php:76
+#: includes/tools/class-push-tool.php:73
+msgid "Web-Push im Netzwerk aktivieren"
+msgstr "Enable Web Push for the network"
+
+#: includes/tools/class-push-tool.php:77
+#: includes/tools/class-push-tool.php:74
+msgid "Unterseiten dürfen diese Einstellungen überschreiben"
+msgstr "Allow subsites to override these settings"
+
+#: includes/tools/class-push-tool.php:78
+#: includes/tools/class-push-tool.php:95
+#: includes/tools/class-push-tool.php:75
+#: includes/tools/class-push-tool.php:92
+#: includes/tools/class-push-tool.php:99
+msgid "Vorschauen in Benachrichtigungen erlauben"
+msgstr "Allow previews in notifications"
+
+#: includes/tools/class-push-tool.php:80
+#: includes/tools/class-push-tool.php:77
+#: includes/tools/class-push-tool.php:84
+msgid "Web-Push für diese Website"
+msgstr "Web Push for this website"
+
+#: includes/tools/class-push-tool.php:82
+#: includes/tools/class-push-tool.php:88
+#: includes/tools/class-push-tool.php:79
+#: includes/tools/class-push-tool.php:85
+#: includes/tools/class-push-tool.php:86
+#: includes/tools/class-push-tool.php:92
+msgid "Netzwerkeinstellung verwenden"
+msgstr "Use network setting"
+
+#: includes/tools/class-push-tool.php:83
+#: includes/tools/class-push-tool.php:90
+#: includes/tools/class-push-tool.php:80
+#: includes/tools/class-push-tool.php:87
+#: includes/tools/class-push-tool.php:94
+msgid "Deaktiviert"
+msgstr "Disabled"
+
+#: includes/tools/class-push-tool.php:86
+#: includes/tools/class-push-tool.php:83
+#: includes/tools/class-push-tool.php:90
+msgid "Vorschauen"
+msgstr "Previews"
+
+#: includes/tools/class-push-tool.php:89
+#: includes/tools/class-push-tool.php:86
+#: includes/tools/class-push-tool.php:93
+msgid "Aktiviert"
+msgstr "Enabled"
+
+#: includes/tools/class-push-tool.php:94
+#: includes/tools/class-push-tool.php:91
+#: includes/tools/class-push-tool.php:98
+msgid "Web-Push aktivieren"
+msgstr "Enable Web Push"
+
+#: includes/tools/class-push-tool.php:97
+#: includes/tools/class-push-tool.php:104
+msgid "Vorschauen können auf dem Sperrbildschirm sichtbar sein. Ohne Vorschau erscheint ein neutraler Hinweis."
+msgstr "Previews may be visible on the lock screen. Without previews, a neutral notification is displayed."
+
+#: includes/tools/class-push-tool.php:114
+#: includes/tools/class-push-tool.php:121
+msgid "Die Netzwerkverwaltung erlaubt diese Änderung nicht."
+msgstr "The network administration does not allow this change."
+
+#: includes/tools/class-push-tool.php:118
+#: includes/tools/class-push-tool.php:130
+#: includes/tools/class-push-tool.php:125
+#: includes/tools/class-push-tool.php:137
+msgid "Ungültige Push-Einstellung."
+msgstr "Invalid push setting."
+
+#: includes/tools/class-push-tool.php:122
+#: includes/tools/class-push-tool.php:129
+msgid "Ungültige Vorschau-Einstellung."
+msgstr "Invalid preview setting."
+
+#: includes/tools/class-push-tool.php:76
+msgid "Netzwerkweite Kanäle abonnieren"
+msgstr "Subscribe to network-wide channels"
+
+#: includes/tools/class-push-tool.php:78
+msgid "Auf jeder Website"
+msgstr "On each website"
+
+#: includes/tools/class-push-tool.php:79
+msgid "Nur auf der Netzwerk-Hauptseite"
+msgstr "Only on the network's main site"
+
+#: includes/tools/class-push-tool.php:82
+msgid "Website-Kanäle bleiben auf ihrer jeweiligen Website. Die Browserfreigabe gilt weiterhin pro Domain."
+msgstr "Website channels remain on their respective websites. Browser permission is still granted per domain."
+
+#: includes/tools/class-push-tool.php:144
+msgid "Ungültige Einstellung für netzwerkweite Kanäle."
+msgstr "Invalid setting for network-wide channels."

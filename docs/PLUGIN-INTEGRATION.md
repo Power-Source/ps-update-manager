@@ -1,5 +1,7 @@
 # Plugin Integration Guide (v2.0)
 
+Für die optionale Integration von Browser-Benachrichtigungen siehe [Web-Push](WEB-PUSH.md).
+
 ## 🎯 Neue Strategie: Manifest-basiert (KEINE manuelle Registrierung!)
 
 Mit Version 2.0 des PS Update Managers erfolgt die **automatische Erkennung** aller PSource-Plugins via **Manifest-Datei**. Das bedeutet:
